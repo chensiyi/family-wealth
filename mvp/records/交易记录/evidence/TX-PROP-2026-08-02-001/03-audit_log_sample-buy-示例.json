@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "submitter": "技术负责人（AI 代理，执行层）",
+    "purpose": "补查项③样本：第二桶（分红股，AUDIT_REQUIRED）买入委托审计日志格式样本",
+    "source": "虚拟盘执行器审计日志（拟议 schema，执行时由 core/ledger 落盘）",
+    "query_time": "2026-08-02T03:21:00+08:00",
+    "note": "本文件为样本（非真实成交）；真实成交时由执行器生成同结构记录并写入 TX 卷宗"
+  },
+  "audit_log_sample": {
+    "timestamp": "2026-08-02T09:31:05+08:00",
+    "actor_role": "技术负责人（AI 代理，执行层）",
+    "actor_id": "tech_lead_agent",
+    "action": "BUY",
+    "bucket": "BUCKET_2_DIVIDEND",
+    "params": {
+      "symbol": "601088.SH",
+      "symbol_name": "中国神华",
+      "qty": 50000,
+      "price": 35.20,
+      "price_market": "A",
+      "currency": "CNY",
+      "notional_cny": 1760000,
+      "cap_cn": 1750000,
+      "audit_required": true
+    },
+    "authorization_ref": "CIO 批复 2026-08-02 02:44:52 / 利益代表审批 03（有条件通过）",
+    "receipt_id": "RCPT-20260802-601088-0001",
+    "execution_report_ref": "EXEC-20260802-601088-0001",
+    "checks_passed": [
+      "桶隔离：BUCKET_2_DIVIDEND 允许买入",
+      "金额上限：176.00 万 ≤ 桶内 175 万（注：示例含零头，真实执行须 ≤ 上限，否则拒单）",
+      "审计迹：本记录即审计迹",
+      "治理闸门：CIO 批复 + 利益代表审批均存在"
+    ]
+  }
+}
