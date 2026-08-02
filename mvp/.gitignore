@@ -1,2 +1,5 @@
 # 极简虚拟仓本地账本（含持仓与交易记录，不入库、不提交）
 tool/paper.json
+
+# Python 运行缓存（导入/运行 paper_account 生成，非源码）
+__pycache__/
